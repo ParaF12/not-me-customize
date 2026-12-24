@@ -43,3 +43,6 @@ next-env.d.ts
 # local sqlite db
 dev.db
 dev.db-journal
+
+.vercel
+.env*

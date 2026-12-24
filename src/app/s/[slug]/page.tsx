@@ -5,6 +5,8 @@ import { eq } from "drizzle-orm";
 import SiteRenderer from "@/components/SiteRenderer";
 import type { SiteData } from "@/lib/templates";
 
+export const instant = false;
+
 export default async function SitePage({
   params,
 }: PageProps<"/s/[slug]">) {
