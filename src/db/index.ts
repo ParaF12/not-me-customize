@@ -1,12 +1,15 @@
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as { sqlite?: Database.Database };
+const globalForDb = globalThis as unknown as { sqlite?: ReturnType<typeof createClient> };
 
 export const sqlite =
   globalForDb.sqlite ??
-  new Database(process.env.DATABASE_PATH ?? "./dev.db");
+  createClient({
+    url: process.env.TURSO_DATABASE_URL ?? "file:./dev.db",
+    authToken: process.env.TURSO_AUTH_TOKEN,
+  });
 
 if (process.env.NODE_ENV !== "production") globalForDb.sqlite = sqlite;
 
